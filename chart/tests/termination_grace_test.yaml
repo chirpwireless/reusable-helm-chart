@@ -1,0 +1,26 @@
+suite: Deployment termination grace period
+templates:
+  - templates/deployment.yaml
+release:
+  name: my-svc
+  namespace: my-ns
+tests:
+  - it: renders the configured termination grace period in the pod spec
+    set:
+      deployment.terminationGracePeriodSeconds: 360
+    asserts:
+      - equal:
+          path: spec.template.spec.terminationGracePeriodSeconds
+          value: 360
+
+  - it: omits the field when the value is not set
+    asserts:
+      - notExists:
+          path: spec.template.spec.terminationGracePeriodSeconds
+
+  - it: refuses zero, which would otherwise silently fall back to the Kubernetes default
+    set:
+      deployment.terminationGracePeriodSeconds: 0
+    asserts:
+      - failedTemplate:
+          errorPattern: "/deployment/terminationGracePeriodSeconds': minimum: got 0, want 1"

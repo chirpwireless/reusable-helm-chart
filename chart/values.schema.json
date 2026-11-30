@@ -690,6 +690,13 @@
               }
             }
           ]
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional pod termination grace period in seconds; when omitted the Kubernetes default applies",
+          "required": [],
+          "examples": [{ "terminationGracePeriodSeconds": 60 }]
         }
       },
       "examples": [

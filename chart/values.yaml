@@ -196,6 +196,8 @@ mongodb:
 #   # Can't be enabled: true together with statefulset.enabled: true
 #   enabled: true
 #   strategy:[]
+#   # Optional, seconds; omitted by default (the Kubernetes default applies)
+#   terminationGracePeriodSeconds: 60
 #
 deployment:
   enabled: true
