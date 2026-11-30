@@ -1,3 +1,10 @@
+# [1.19.0](https://github.com/chirpwireless/reusable-helm-chart/compare/v1.18.0...v1.19.0) (2026-11-30)
+
+
+### Features
+
+* **deployment:** optional terminationGracePeriodSeconds ([51379c7](https://github.com/chirpwireless/reusable-helm-chart/commit/51379c7b6693ba9fe79bae23e8606fb0a1ebaf51))
+
 # [1.18.0](https://github.com/chirpwireless/reusable-helm-chart/compare/v1.17.1...v1.18.0) (2026-11-26)
 
 
