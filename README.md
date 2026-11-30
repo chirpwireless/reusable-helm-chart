@@ -58,16 +58,17 @@ See [chart/values.yaml](./chart/values.yaml) for all parameters with examples.
 
 Key parameters:
 
-| Parameter             | Description                                          | Default                                      |
-| --------------------- | ---------------------------------------------------- | -------------------------------------------- |
-| `deployment.enabled`  | Use Deployment (mutually exclusive with statefulset) | `true`                                       |
-| `statefulset.enabled` | Use StatefulSet                                      | `false`                                      |
-| `image.repository`    | Container image                                      | `gcr.io/google_containers/echoserver`        |
-| `service.ports`       | Service port mappings                                | `[{port: 80, targetPort: 8080, name: http}]` |
-| `ingress`             | Ingress configurations (list)                        | `[]`                                         |
-| `httpRoutes`          | Gateway API HTTPRoutes (list)                        | `[]`                                         |
-| `externalSecrets`     | Vault secrets mapping                                | `{}`                                         |
-| `autoscaling.enabled` | Enable HPA                                           | `false`                                      |
+| Parameter                                  | Description                                                        | Default                                      |
+| ------------------------------------------ | ------------------------------------------------------------------ | -------------------------------------------- |
+| `deployment.enabled`                       | Use Deployment (mutually exclusive with statefulset)               | `true`                                       |
+| `deployment.terminationGracePeriodSeconds` | Optional pod termination grace period in seconds (Deployment only) | unset                                        |
+| `statefulset.enabled`                      | Use StatefulSet                                                    | `false`                                      |
+| `image.repository`                         | Container image                                                    | `gcr.io/google_containers/echoserver`        |
+| `service.ports`                            | Service port mappings                                              | `[{port: 80, targetPort: 8080, name: http}]` |
+| `ingress`                                  | Ingress configurations (list)                                      | `[]`                                         |
+| `httpRoutes`                               | Gateway API HTTPRoutes (list)                                      | `[]`                                         |
+| `externalSecrets`                          | Vault secrets mapping                                              | `{}`                                         |
+| `autoscaling.enabled`                      | Enable HPA                                                         | `false`                                      |
 
 ## Examples
 
