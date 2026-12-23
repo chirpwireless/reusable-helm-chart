@@ -1,3 +1,5 @@
+Versions after 1.19.0 are described in the GitHub releases of this repository only.
+
 # [1.19.0](https://github.com/chirpwireless/reusable-helm-chart/compare/v1.18.0...v1.19.0) (2026-11-30)
 
 
