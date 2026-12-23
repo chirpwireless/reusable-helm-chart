@@ -66,6 +66,13 @@ jobs:
         with:
           version: v4.3.0
 
+      - name: Retrieve existing charts
+        run: |
+          git clone --branch gh-pages https://github.com/${{ github.repository }}.git existing-charts
+
+          mkdir -p packaged-charts
+          cp existing-charts/*.tgz packaged-charts/
+
       - name: Semantic versioning
         id: semantic
         uses: cycjimmy/semantic-release-action@v4
@@ -73,13 +80,6 @@ jobs:
           semantic_version: 19
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Retrieve existing charts
-        run: |
-          git clone --branch gh-pages https://github.com/${{ github.repository }}.git existing-charts
-
-          mkdir -p packaged-charts
-          cp existing-charts/*.tgz packaged-charts/
 
       - name: Release chart
         if: steps.semantic.outputs.new_release_published == 'true'
